@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>AI Evidence Log: Urban Company 90-day repeat project</title>
+<meta name="description" content="Sources, validation and corrected AI outputs behind a student product project on 90-day repeat bookings.">
+<style>
+  :root { --fg:#1a1a1a; --muted:#555; --line:#d9d9d9; --accent:#0072B2; --bg:#fff; --soft:#f5f7fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:980px; margin:0 auto; padding:24px 18px 64px; }
+  nav { font-size:15px; margin-bottom:8px; }
+  h1 { font-size:28px; line-height:1.25; margin:8px 0 12px; }
+  h2 { font-size:22px; margin:36px 0 10px; padding-top:12px; border-top:1px solid var(--line); }
+  h3 { font-size:18px; margin:22px 0 8px; }
+  a { color:var(--accent); }
+  table { border-collapse:collapse; width:100%; margin:12px 0; font-size:15px; display:block; overflow-x:auto; }
+  th, td { border:1px solid var(--line); padding:6px 9px; text-align:left; vertical-align:top; }
+  th { background:var(--soft); }
+  code { background:var(--soft); padding:1px 5px; border-radius:4px; font-size:14px; }
+  hr { border:0; border-top:1px solid var(--line); margin:24px 0; }
+  em { color:var(--muted); }
+  footer { margin-top:48px; font-size:14px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../">← Discovery engine</a> · <a href="https://home-upkeep-planner.vercel.app" target="_blank" rel="noopener noreferrer">Live MVP</a></nav>
+<h1>AI Evidence Log: Urban Company 90-day repeat project</h1>
+<p><em>Draft, 11 Dec 2026. Sections marked <strong>[PENDING]</strong> are filled once the golden-set labels and interviews come in. No personal data in this document: respondents are P1–P6; reviewers&#39; names are not stored.</em></p>
+<p><strong>Links:</strong> Discovery engine <a href="https://cuzader-svg.github.io/repeat-booking-discovery/" target="_blank" rel="noopener noreferrer">https://cuzader-svg.github.io/repeat-booking-discovery/</a> · MVP <a href="https://home-upkeep-planner.vercel.app" target="_blank" rel="noopener noreferrer">https://home-upkeep-planner.vercel.app</a></p>
+<hr>
+<h2>1. Where AI was used, and who checked it</h2>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>AI used</th>
+<th>What it did</th>
+<th>Human / deterministic check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Source access</td>
+<td>Claude (Opus 5.5)</td>
+<td>Read each site&#39;s robots.txt and terms; wrote the collection scripts</td>
+<td>Every access decision logged (§2); blocked sources not collected</td>
+</tr>
+<tr>
+<td>Collection</td>
+<td>Scripts written by Claude</td>
+<td>App Store public feed; complaint-forum listing pages (1.5 s between requests); investor PDFs parsed to text</td>
+<td>Counts reconciled with the source (500 = feed cap; 169 = all listing pages)</td>
+</tr>
+<tr>
+<td>Tagging</td>
+<td>Claude, reading each item in full</td>
+<td>669 items × 7 fields (valence, category, return signal, journey stage, 1–3 themes, outside-app help) using a written codebook</td>
+<td>Star-rating consistency check (§3a); blind human golden set (§3b)</td>
+</tr>
+<tr>
+<td>Analysis</td>
+<td>Scripts written by Claude</td>
+<td>Counts by valence, theme, stage, category; opportunity scoring</td>
+<td>Every number recomputable from <code>tags/all.tsv</code> → <code>analysis.json</code></td>
+</tr>
+<tr>
+<td>Engine page</td>
+<td>Claude</td>
+<td>Built the public page (pipeline, sources, bias, 8 questions, opportunities, validation, explorer)</td>
+<td>Opened logged out; complaint text linked, not copied</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>Google Gemini (free tier) at run time; code by Claude</td>
+<td>Agent calls 5 tools and returns a structured 90-day plan</td>
+<td>Dates computed in code, not by the model; server validator; live smoke tests (§5)</td>
+</tr>
+<tr>
+<td>Decomposition, interview kit, Parts 6–8</td>
+<td>Claude drafts</td>
+<td>Metric tree, guides, metrics, risks</td>
+<td>Fellow approved the segment at Checkpoint A; every number traces to this log</td>
+</tr>
+</tbody></table>
+<h2>2. Sources and volume</h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Status</th>
+<th>Volume</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>App Store (India), public reviews feed</td>
+<td>Collected</td>
+<td><strong>500</strong> reviews, 22 Oct – 6 Dec 2026</td>
+<td>1★ 199 · 2★ 25 · 3★ 21 · 4★ 29 · 5★ 226. Reviewer nicknames not stored</td>
+</tr>
+<tr>
+<td>consumercomplaints.in, public listing pages</td>
+<td>Collected</td>
+<td><strong>169</strong> complaint excerpts</td>
+<td>Allowed by robots.txt; address field stripped at collection</td>
+</tr>
+<tr>
+<td>NSE investor filings</td>
+<td>Collected</td>
+<td><strong>4</strong> documents (IR-1…IR-4)</td>
+<td>3 shareholder letters + 1 earnings-call transcript</td>
+</tr>
+<tr>
+<td>Play Store</td>
+<td>Blocked</td>
+<td>0</td>
+<td>robots.txt <code>Disallow: /_</code> (review endpoints)</td>
+</tr>
+<tr>
+<td>Trustpilot</td>
+<td>Blocked</td>
+<td>0</td>
+<td>robots.txt disallows <code>/reviews/</code>; terms restrict automated collection</td>
+</tr>
+<tr>
+<td>MouthShut</td>
+<td>Blocked</td>
+<td>0</td>
+<td>Returns 403 to scripted requests</td>
+</tr>
+<tr>
+<td>Reddit</td>
+<td>Blocked</td>
+<td>0</td>
+<td>robots.txt <code>Disallow: /</code>; API needs an OAuth app</td>
+</tr>
+<tr>
+<td>X / Instagram</td>
+<td>Blocked</td>
+<td>0</td>
+<td>No free read API</td>
+</tr>
+<tr>
+<td>YouTube comments</td>
+<td>Not collected</td>
+<td>0</td>
+<td>Needs an API key; not pursued</td>
+</tr>
+<tr>
+<td>Interviews</td>
+<td><strong>[PENDING]</strong></td>
+<td>5–6 planned</td>
+<td>Anonymised notes P1–P6 only</td>
+</tr>
+</tbody></table>
+<p><strong>Total public corpus:</strong> 669 items. 72 are about InstaHelp and excluded from core analysis, leaving <strong>597 core items</strong>: 336 bad experience (N), 250 good or mixed (P/M).</p>
+<p><strong>Known biases and how they were handled</strong></p>
+<ul>
+<li>Public posts over-represent bad experiences (40% of App Store reviews are 1★). Every count is reported <strong>split by valence</strong>.</li>
+<li>People who quietly stop booking don&#39;t post (silent churn). This is stated as a blind spot. Indirect evidence (switched, exit, follow-up, same-professional and local-provider tags) is tagged and carried into the interview quotas.</li>
+<li>App Store&#39;s feed caps at 500 recent reviews, so the sample covers about 6 weeks, not a year.</li>
+</ul>
+<h2>3. Validation of the AI tagging</h2>
+<h3>3a. Automatic check: valence vs star rating (App Store)</h3>
+<p>Tagged valence was compared with stars (N ↔ 1–2★, P ↔ 4–5★, M treated as consistent with 2–4★).
+<strong>442 of 496 comparable reviews consistent (89.1%).</strong> Of the 54 mismatches, most are 4–5★ reviews tagged M, where a high-star review still mentions friction. Example: a286 (5★) asks for better punctuality. Rare true conflicts: a336 (1★, text praises the service) and a154 (5★, text describes a problem). These are star-text conflicts in the source, not tagging errors.</p>
+<h3>3b. Human golden set (blind)</h3>
+<ul>
+<li><strong>Set:</strong> 20 items. <strong>12 drawn at random</strong> + <strong>8 deliberately hard edge cases</strong> (sarcasm, mixed reviews, InstaHelp vs core, star-text conflict). Agreement is reported separately for each group, so the edge cases don&#39;t hide or inflate the random-sample result.</li>
+<li><strong>Method:</strong> the Fellow labels valence, return signal and main theme <strong>blind</strong>: no stars, no AI tags, answer key in a separate file not opened before labelling.</li>
+<li><strong>Results [PENDING]:</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Agreement, random 12</th>
+<th>Agreement, edge 8</th>
+<th>Overall 20</th>
+<th>Cohen&#39;s κ (valence)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Valence</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Return signal</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Main theme</td>
+<td></td>
+<td></td>
+<td></td>
+<td>—</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Disagreements [PENDING]:</strong> each listed with the item, both labels, and who we think was right and why.</li>
+</ul>
+<h2>4. AI outputs rejected or corrected</h2>
+<p><strong>C1: The MVP&#39;s AI wrote its own DIY advice, so it was overridden with reviewed text.</strong></p>
+<ul>
+<li><em>AI output:</em> in a live test on 10 Dec, Gemini added a DIY tip that isn&#39;t in the reviewed knowledge table (&quot;DIY drum clean with a descaler or vinegar–baking soda cycle&quot;). The table deliberately has <strong>no</strong> DIY for electrical, AC gas, geysers, termites or waterproofing, but nothing stopped the model writing one.</li>
+<li><em>Check:</em> compared every plan&#39;s options against the table (Part 8, risk R6: unsafe DIY advice).</li>
+<li><em>Correction:</em> on 11 Dec the server started replacing any model-written DIY option with the table&#39;s text, or removing it where the table has none. Unit-tested, then run live: a profile mentioning warm switches got an electrical item with <strong>no DIY option</strong>, and all 3 model-written DIY tips were replaced (<code>diy_replaced: 3</code> in the trace).</li>
+<li><em>Why it matters:</em> DIY advice on electrical or gas faults can hurt someone. Safety text must come from a reviewed source, not the model.</li>
+</ul>
+<p><strong>C2: AI-generated source links rejected and rebuilt from the live site.</strong></p>
+<ul>
+<li><em>AI output:</em> the first engine build linked each complaint with a short URL pattern (<code>/c&lt;id&gt;</code>) it had inferred. An earlier guessed forum address was also wrong.</li>
+<li><em>Check:</em> opened the links. The short URLs returned <strong>404</strong>.</li>
+<li><em>Correction:</em> re-read the public listing pages and mapped each complaint to its <strong>real URL</strong> (169 of 169 mapped); found the correct forum address by search. The engine page was rebuilt.</li>
+<li><em>Why it matters:</em> evaluators click through. Broken citations would make real findings look made up.</li>
+</ul>
+<p><strong>C3: Dates taken away from the model, and an AI-written date bug fixed.</strong></p>
+<ul>
+<li><em>AI output:</em> letting the LLM state due dates gave plausible but unverifiable dates. Then the first version of the replacement date code (written by Claude) gave overdue items a <strong>zero-length window</strong> (start = end).</li>
+<li><em>Check:</em> unit runs of <code>computeDueDates</code> on overdue, unknown and symptom-only items.</li>
+<li><em>Correction:</em> all dates now come from deterministic code with a <strong>minimum 14-day window</strong>. The model must call <code>compute_due_dates</code> and can&#39;t submit a date the server can&#39;t parse. A server validator rejects plans with unknown services, more than 6 items, missing fields, or price or offer words, and sends them back to the model to fix.</li>
+<li><em>Why it matters:</em> a reminder tool with wrong dates is worse than none.</li>
+</ul>
+<p><strong>Also logged:</strong></p>
+<ul>
+<li><strong>Claim checked against the source: &quot;~84% repeat&quot;.</strong> IR-2 (Q3 FY26 letter) reports the <em>share of retained users in NTV</em> (net transaction value): 84.2% for 9M FY26 (72.1% in FY22). It&#39;s a <strong>value share</strong>, not the share of customers who book again within 90 days. No public source gives the brief&#39;s 90-day customer repeat rate, and the deck states this caveat.</li>
+<li><strong>Operational, 9 Dec:</strong> the primary model (<code>gemini-3.8-flash</code>) returned 503 &quot;high demand&quot;, with single turns taking up to 69 s on the free tier. Added an automatic fallback to <code>gemini-3.5-flash-lite</code>, per-turn timeouts and a progress timer.</li>
+</ul>
+<h2>5. MVP verification (11 Dec)</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Real plan, desktop</td>
+<td>Plan in ~20 s; tool order correct (season → guidance → due dates → submit)</td>
+</tr>
+<tr>
+<td>Real plan, mobile (375 px)</td>
+<td>5-item plan; no sideways scroll; smallest text 14 px</td>
+</tr>
+<tr>
+<td>Fresh browser, no login</td>
+<td>Works; no account or cookie needed</td>
+</tr>
+<tr>
+<td>Failure paths</td>
+<td>Too short, personal data (phone/email/PIN), too long, malformed request → friendly 400; wrong method → 405; rate limit → 429 after 8 per 10 min</td>
+</tr>
+<tr>
+<td>Calendar export</td>
+<td>Valid .ics; text escaping and line folding fixed during testing</td>
+</tr>
+<tr>
+<td>Boundaries</td>
+<td>Doesn&#39;t book, message or log in; no Urban Company data used; no prices or offers (validator)</td>
+</tr>
+</tbody></table>
+<h2>6. Interviews and user tests <strong>[PENDING]</strong></h2>
+<ul>
+<li>Interviews: number, returner / non-returner split, categories, total bookings per person; which engine findings they <strong>validated</strong> and which they <strong>challenged</strong>.</li>
+<li>User tests: n, hypothesis results (Part 6 H1–H5), ratings, changes made.</li>
+</ul>
+<h2>7. Limits</h2>
+<ul>
+<li>Public data can&#39;t show silent churn; interviews are the only direct evidence for O5.</li>
+<li>The corpus covers ~6 weeks of App Store reviews, plus complaint-forum posts skewed to bad experiences.</li>
+<li>One AI model tagged everything; the golden set is the only human check, and it&#39;s small (n = 20).</li>
+<li>MVP maintenance intervals are rule-of-thumb assumptions, labelled as such in the product.</li>
+</ul>
+
+<footer>Student project for a product management course; not affiliated with Urban Company. Built from public sources only. Last built 2026-12-10.</footer>
+</main>
+</body>
+</html>
