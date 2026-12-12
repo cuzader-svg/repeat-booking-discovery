@@ -29,7 +29,7 @@
 <main>
 <nav><a href="../">← Discovery engine</a> · <a href="https://home-upkeep-planner.vercel.app" target="_blank" rel="noopener noreferrer">Live MVP</a></nav>
 <h1>AI Evidence Log: Urban Company 90-day repeat project</h1>
-<p><em>Draft, 11 Dec 2026. Sections marked <strong>[PENDING]</strong> are filled once the golden-set labels and interviews come in. No personal data in this document: respondents are P1–P6; reviewers&#39; names are not stored.</em></p>
+<p><em>Updated 12 Dec 2026 (golden set scored, interviews and tests added). No personal data in this document: respondents are P1–P6; reviewers&#39; names are not stored.</em></p>
 <p><strong>Links:</strong> Discovery engine <a href="https://cuzader-svg.github.io/repeat-booking-discovery/" target="_blank" rel="noopener noreferrer">https://cuzader-svg.github.io/repeat-booking-discovery/</a> · MVP <a href="https://home-upkeep-planner.vercel.app" target="_blank" rel="noopener noreferrer">https://home-upkeep-planner.vercel.app</a></p>
 <hr>
 <h2>1. Where AI was used, and who checked it</h2>
@@ -150,10 +150,10 @@
 <td>Needs an API key; not pursued</td>
 </tr>
 <tr>
-<td>Interviews</td>
-<td><strong>[PENDING]</strong></td>
-<td>5–6 planned</td>
-<td>Anonymised notes P1–P6 only</td>
+<td>Interviews + prototype tests</td>
+<td>Done</td>
+<td><strong>6</strong> people, Kolkata</td>
+<td>Anonymised notes P1–P6 only (§6)</td>
 </tr>
 </tbody></table>
 <p><strong>Total public corpus:</strong> 669 items. 72 are about InstaHelp and excluded from core analysis, leaving <strong>597 core items</strong>: 336 bad experience (N), 250 good or mixed (P/M).</p>
@@ -171,7 +171,7 @@
 <ul>
 <li><strong>Set:</strong> 20 items. <strong>12 drawn at random</strong> + <strong>8 deliberately hard edge cases</strong> (sarcasm, mixed reviews, InstaHelp vs core, star-text conflict). Agreement is reported separately for each group, so the edge cases don&#39;t hide or inflate the random-sample result.</li>
 <li><strong>Method:</strong> the Fellow labels valence, return signal and main theme <strong>blind</strong>: no stars, no AI tags, answer key in a separate file not opened before labelling.</li>
-<li><strong>Results [PENDING]:</strong></li>
+<li><strong>Results (labelled 12 Dec 2026; scored by <code>golden/score_golden.py</code>):</strong></li>
 </ul>
 <table>
 <thead>
@@ -180,34 +180,192 @@
 <th>Agreement, random 12</th>
 <th>Agreement, edge 8</th>
 <th>Overall 20</th>
-<th>Cohen&#39;s κ (valence)</th>
+<th>Cohen&#39;s κ</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Valence</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
+<td><strong>9 / 11 (82%)</strong></td>
+<td>3 / 8 (38%)</td>
+<td>12 / 19 (63%)</td>
+<td>0.52 random · 0.15 edge · 0.38 overall</td>
 </tr>
 <tr>
 <td>Return signal</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
+<td>2 / 12 (17%)</td>
+<td>3 / 8 (38%)</td>
+<td>5 / 20 (25%)</td>
+<td>—</td>
 </tr>
 <tr>
-<td>Main theme</td>
-<td></td>
-<td></td>
-<td></td>
+<td>Main theme (human code is among the AI&#39;s 1–3 themes)</td>
+<td>1 / 12 (8%)</td>
+<td>0 / 8 (0%)</td>
+<td>1 / 20 (5%)</td>
 <td>—</td>
 </tr>
 </tbody></table>
+<p>One valence label was left blank (G12), so valence is out of 19.</p>
+<p><strong>What this says, plainly</strong></p>
 <ul>
-<li><strong>Disagreements [PENDING]:</strong> each listed with the item, both labels, and who we think was right and why.</li>
+<li><strong>Valence holds up on ordinary items, not on hard ones.</strong> On the random sample the human and the AI agreed on 9 of 11 (κ 0.52, moderate). No item was flipped between good and bad. Every disagreement sits on a boundary: 3 items the AI called N (something went wrong) and the human called M (mixed), plus U vs P and M vs P on two very short edge items. The edge cases were picked to be hard, and they were (3 of 8).</li>
+<li><strong>Return signal: the human and the AI used different rules.</strong> The codebook says to tag X only when the writer <em>says</em> they won&#39;t use the app again. The AI followed that literally (14 of 20 &quot;nothing said&quot;). The human inferred intent from the tone (X on 12 of 20). So this isn&#39;t a set of AI misreadings; it&#39;s two readings of the rule. <strong>Consequence:</strong> the engine&#39;s return counts (R 41 · X 36 · S 12) are a floor of <em>stated</em> intent, not an estimate of who actually left. The deck doesn&#39;t use them.</li>
+<li><strong>Theme: the human check does not confirm the theme tags.</strong> The human used <code>pro_bad</code> as a general &quot;bad experience&quot; code on 11 items; the AI coded the specific cause (support, warranty, no-show, refund). The codebook allows both readings, because it mixes &quot;who&quot; codes (<code>pro_bad</code>, <code>pro_good</code>) with &quot;what went wrong&quot; codes. <strong>Consequence:</strong> the theme chart on deck slide 3 is labelled as AI-tagged and not confirmed by the human check.</li>
+<li><strong>Where the AI looks wrong on our reading:</strong> G18 (a water-purifier <em>product</em> that never arrived) was tagged no-show and refund; the human&#39;s <code>other</code> fits better, since no professional visit was involved. <strong>Where the human label looks off on our reading:</strong> G19 (a request to send the same professional next time) and G20 (&quot;keep monthly home services&quot;) describe a preference, which the codebook files as P with <code>same_pro</code> / <code>follow_up</code>, as the AI did.</li>
 </ul>
+<p><strong>Disagreements, item by item</strong> (texts paraphrased; names in public posts are not reproduced)</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Sample</th>
+<th>What the post says</th>
+<th>Human</th>
+<th>AI</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>G01</td>
+<td>random</td>
+<td>InstaHelp service was excellent</td>
+<td>P · R · pro_good</td>
+<td>P · – · quality_good</td>
+</tr>
+<tr>
+<td>G02</td>
+<td>edge</td>
+<td>Too costly vs local repairs; will use local people</td>
+<td>M · S · pro_bad</td>
+<td>N · S · price</td>
+</tr>
+<tr>
+<td>G03</td>
+<td>edge</td>
+<td>Fridge leak came back in 7 days; warranty refused</td>
+<td>M · X · pro_bad</td>
+<td>N · S · warranty, support</td>
+</tr>
+<tr>
+<td>G04</td>
+<td>random</td>
+<td>Workers good, punctuality must improve (5★)</td>
+<td>P · R · pro_good</td>
+<td>M · – · pro_good</td>
+</tr>
+<tr>
+<td>G05</td>
+<td>random</td>
+<td>Purifier leaked, damaged furniture; support poor</td>
+<td>N · X · pro_bad</td>
+<td>N · X · support, damage</td>
+</tr>
+<tr>
+<td>G06</td>
+<td>random</td>
+<td>Receipt refused after an AC repair</td>
+<td>N · X · pro_bad</td>
+<td>N · – · other</td>
+</tr>
+<tr>
+<td>G07</td>
+<td>edge</td>
+<td>Purifier fails every 8 days; service bad (5★)</td>
+<td>N · X · pro_bad</td>
+<td>N · – · support, warranty</td>
+</tr>
+<tr>
+<td>G08</td>
+<td>random</td>
+<td>Customer care can&#39;t be reached</td>
+<td>N · X · pro_bad</td>
+<td>N · – · support</td>
+</tr>
+<tr>
+<td>G09</td>
+<td>random</td>
+<td>Pros late, charge more; InstaHelp slow</td>
+<td>N · X · pro_bad</td>
+<td>N · S · noshow, price</td>
+</tr>
+<tr>
+<td>G10</td>
+<td>random</td>
+<td>Complaint about a named staff member after a cancelled booking</td>
+<td>N · X · pro_bad</td>
+<td>N · – · support, pro_conduct</td>
+</tr>
+<tr>
+<td>G11</td>
+<td>random</td>
+<td>No accountability, poor support</td>
+<td>N · X · pro_bad</td>
+<td>N · – · subscr, support, noshow</td>
+</tr>
+<tr>
+<td>G12</td>
+<td>random</td>
+<td>Bathroom package not as advertised</td>
+<td>(blank) · X · pro_bad</td>
+<td>N · – · other, support</td>
+</tr>
+<tr>
+<td>G13</td>
+<td>edge</td>
+<td>Deep clean left work unfinished</td>
+<td>N · X · pro_conduct</td>
+<td>M · – · warranty, follow_up</td>
+</tr>
+<tr>
+<td>G14</td>
+<td>random</td>
+<td>Bot cancels bookings; can&#39;t reach an agent</td>
+<td>N · X · pro_bad</td>
+<td>N · – · support, noshow</td>
+</tr>
+<tr>
+<td>G15</td>
+<td>random</td>
+<td>Pest control warranty not honoured</td>
+<td>M · S · support</td>
+<td>N · – · warranty</td>
+</tr>
+<tr>
+<td>G16</td>
+<td>edge</td>
+<td>&quot;Carpenter. Excellent&quot; (1★)</td>
+<td>P · R · pro_good</td>
+<td>P · – · quality_good</td>
+</tr>
+<tr>
+<td>G17</td>
+<td>edge</td>
+<td>Praises a named professional; will book her again</td>
+<td>P · R · quality_good</td>
+<td>P · R · same_pro, pro_good</td>
+</tr>
+<tr>
+<td>G18</td>
+<td>random</td>
+<td>Purifier product not delivered after 2 weeks</td>
+<td>N · X · other</td>
+<td>N · X · noshow, refund</td>
+</tr>
+<tr>
+<td>G19</td>
+<td>edge</td>
+<td>(Hindi) Please send the same professional next time</td>
+<td>U · – · other</td>
+<td>P · – · same_pro</td>
+</tr>
+<tr>
+<td>G20</td>
+<td>edge</td>
+<td>&quot;Keep monthly home services&quot;</td>
+<td>M · R · pro_conduct</td>
+<td>P · – · follow_up</td>
+</tr>
+</tbody></table>
+<p><strong>What changed because of this:</strong> deck slides 2 and 3 now state the result and the theme caveat; §7 Limits updated. Next time: tighten the codebook (separate &quot;who&quot; from &quot;what&quot; in themes; one worked example per return code) and have a second person label.</p>
 <h2>4. AI outputs rejected or corrected</h2>
 <p><strong>C1: The MVP&#39;s AI wrote its own DIY advice, so it was overridden with reviewed text.</strong></p>
 <ul>
@@ -302,7 +460,7 @@
 <ul>
 <li>Public data can&#39;t show silent churn; interviews are the only direct evidence for O5.</li>
 <li>The corpus covers ~6 weeks of App Store reviews, plus complaint-forum posts skewed to bad experiences.</li>
-<li>One AI model tagged everything; the golden set is the only human check, and it&#39;s small (n = 20).</li>
+<li>One AI model tagged everything; the golden set is the only human check, and it&#39;s small (n = 20). It supports valence on ordinary items (82% on the random 12) but not theme tags (5%) or return signals (25%, a rule difference). Theme counts are AI-tagged and indicative only.</li>
 <li>MVP maintenance intervals are rule-of-thumb assumptions, labelled as such in the product.</li>
 </ul>
 
