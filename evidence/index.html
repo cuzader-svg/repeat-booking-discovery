@@ -29,7 +29,7 @@
 <main>
 <nav><a href="../">← Discovery engine</a> · <a href="https://home-upkeep-planner.vercel.app" target="_blank" rel="noopener noreferrer">Live MVP</a></nav>
 <h1>AI Evidence Log: Urban Company 90-day repeat project</h1>
-<p><em>Updated 13 Dec 2026 (automated planner check added, §5b; golden set, interviews and tests added 12 Dec). No personal data in this document: respondents are P1–P6; reviewers&#39; names are not stored.</em></p>
+<p><em>Updated 13 Dec 2026 (&quot;Try the engine&quot; live tagging box added, §3c; automated planner check added, §5b; golden set, interviews and tests added 12 Dec). No personal data in this document: respondents are P1–P6; reviewers&#39; names are not stored.</em></p>
 <p><strong>Links:</strong> Discovery engine <a href="https://cuzader-svg.github.io/repeat-booking-discovery/" target="_blank" rel="noopener noreferrer">https://cuzader-svg.github.io/repeat-booking-discovery/</a> · MVP <a href="https://home-upkeep-planner.vercel.app" target="_blank" rel="noopener noreferrer">https://home-upkeep-planner.vercel.app</a> · <strong>Project documents</strong> (Part 2 decomposition and sizing, Part 3 interview kit, interview synthesis, Part 7 success metrics, Part 8 risks): <a href="https://cuzader-svg.github.io/repeat-booking-discovery/docs/" target="_blank" rel="noopener noreferrer">https://cuzader-svg.github.io/repeat-booking-discovery/docs/</a></p>
 <hr>
 <h2>1. Where AI was used, and who checked it</h2>
@@ -71,6 +71,12 @@
 <td>Claude</td>
 <td>Built the public page (pipeline, sources, bias, 8 questions, opportunities, validation, explorer)</td>
 <td>Opened logged out; complaint text linked, not copied</td>
+</tr>
+<tr>
+<td>&quot;Try the engine&quot; box</td>
+<td>Google Gemini at run time; code by Claude</td>
+<td>Tags one pasted post live with the same 7-field codebook; the opportunity area is then worked out in code with the page&#39;s O1–O6 rules</td>
+<td>Answers forced into the codebook&#39;s fixed values; phone numbers, emails and PIN codes rejected; nothing stored; tested live (§3c)</td>
 </tr>
 <tr>
 <td>MVP</td>
@@ -366,6 +372,14 @@
 </tr>
 </tbody></table>
 <p><strong>What changed because of this:</strong> deck slides 2 and 3 now state the result and the theme caveat; §7 Limits updated. Next time: tighten the codebook (separate &quot;who&quot; from &quot;what&quot; in themes; one worked example per return code) and have a second person label.</p>
+<h3>3c. &quot;Try the engine&quot;: live tagging on the engine page (13 Dec)</h3>
+<p>So a reviewer can test the workflow, not only browse its output, the engine page now has a <strong>Try the engine</strong> box (<a href="https://cuzader-svg.github.io/repeat-booking-discovery/#try" target="_blank" rel="noopener noreferrer">https://cuzader-svg.github.io/repeat-booking-discovery/#try</a>). Paste a post, or pick one of 3 sample posts written for the demo (marked as not real reviews). The AI fills the 7 codebook fields, and code applies the same O1–O6 rules as the page to show which opportunity area the post feeds. InstaHelp posts are shown as &quot;not counted&quot;, matching the brief.</p>
+<ul>
+<li><strong>Model, disclosed on the page:</strong> the 669 published items were tagged by Claude; the live box runs the same codebook on Gemini (the MVP&#39;s model, so no new keys). A live tag can differ from Claude&#39;s.</li>
+<li><strong>Guardrails:</strong> answers are restricted to the codebook&#39;s fixed values, then re-checked in code; posts with a phone number, email or PIN code are rejected; nothing is stored; 12 tags per 10 minutes per visitor.</li>
+<li><strong>Live test (13 Dec):</strong> a good job followed by a WhatsApp-group plumber → valence P, outside-app help &quot;WhatsApp group&quot;, feeds O6; two no-shows, support bot loop, refund pending, &quot;Uninstalling&quot; → N, exit, themes no-show/support/refund, feeds O1 and O2; &quot;Is pest control safe for kids?&quot; → U, pest, no area; InstaHelp visit → &quot;not counted&quot;; a post with a phone number → rejected.</li>
+<li><strong>Limit seen in testing:</strong> the first sample (a good job, then the next need went to a local plumber) was tagged O6 (leakage) but not O5 (continuity), because the model didn&#39;t tag &quot;follow_up&quot;. That matches §3b: theme tags are the weakest field.</li>
+</ul>
 <h2>4. AI outputs rejected or corrected</h2>
 <p><strong>C1: The MVP&#39;s AI wrote its own DIY advice, so it was overridden with reviewed text.</strong></p>
 <ul>
