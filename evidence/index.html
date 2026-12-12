@@ -449,7 +449,7 @@
 </tr>
 <tr>
 <td>R4 · The service just done isn&#39;t suggested again before its minimum interval</td>
-<td>11 of 12</td>
+<td>11 of 12 (12 of 12 after the fix below)</td>
 </tr>
 <tr>
 <td>R5 · No item for an appliance the home doesn&#39;t have</td>
@@ -464,8 +464,8 @@
 <td>12 of 12</td>
 </tr>
 </tbody></table>
-<p><strong>11 of 12 plans passed all 7 rules.</strong> The homes covered 9 cities, renters and owners, a noticed problem (cockroaches, termites), a date not remembered, very little information, and a Hindi-English description.</p>
-<p><strong>The one failure, and its cause:</strong> a home whose AC was serviced &quot;yesterday&quot; got the next AC check at day 89 (minimum 90), labelled &quot;due soon&quot;. Cause: the server takes &quot;today&quot; in UTC, so between midnight and 5:30 AM IST it is one day behind and read &quot;yesterday&quot; as a day earlier. Fix: take today&#39;s date in India time (one line in <code>api/plan.js</code>).</p>
+<p><strong>First run: 11 of 12 plans passed all 7 rules. After fixing the one failure and re-running that home: 12 of 12.</strong> The homes covered 9 cities, renters and owners, a noticed problem (cockroaches, termites), a date not remembered, very little information, and a Hindi-English description.</p>
+<p><strong>The one failure, and its cause:</strong> a home whose AC was serviced &quot;yesterday&quot; got the next AC check at day 89 (minimum 90), labelled &quot;due soon&quot;. Cause: the server takes &quot;today&quot; in UTC, so between midnight and 5:30 AM IST it is one day behind and read &quot;yesterday&quot; as a day earlier. <strong>Fixed and re-tested (13 Dec):</strong> the server now takes today&#39;s date in India time. Re-run while UTC was still a day behind: the server used 13 Dec, and the next AC check started on day 90, so it passes. The first-run response is kept in <code>11_planner_eval/results_before_fix_S08.json</code>.</p>
 <p><strong>Rule changed after the first run, disclosed:</strong> R4 first failed <em>any</em> repeat of the service just done (8 of 12 passed). On review, 3 of those 4 repeats were correct: for example, pest control done 60 days ago is genuinely due again within 30 days at the 90-day minimum. R4 now checks the minimum interval instead.</p>
 <h2>6. Interviews and user tests (6 people, Kolkata, Dec 2026)</h2>
 <p><strong>Who:</strong> 6 interviews: 3 booked again within ~90 days, 3 didn&#39;t; 4 anchor categories (AC/appliance, plumbing, cleaning, pest control); total bookings recorded for all (1 to 4–10). The anchor went fine for 5 of 6. Notes are stored only as anonymised P1–P6. All 6 also tested the MVP in the same call.</p>
