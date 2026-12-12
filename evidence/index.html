@@ -268,11 +268,36 @@
 <td>Doesn&#39;t book, message or log in; no Urban Company data used; no prices or offers (validator)</td>
 </tr>
 </tbody></table>
-<h2>6. Interviews and user tests <strong>[PENDING]</strong></h2>
-<ul>
-<li>Interviews: number, returner / non-returner split, categories, total bookings per person; which engine findings they <strong>validated</strong> and which they <strong>challenged</strong>.</li>
-<li>User tests: n, hypothesis results (Part 6 H1–H5), ratings, changes made.</li>
-</ul>
+<h2>6. Interviews and user tests (6 people, Kolkata, Dec 2026)</h2>
+<p><strong>Who:</strong> 6 interviews: 3 booked again within ~90 days, 3 didn&#39;t; 4 anchor categories (AC/appliance, plumbing, cleaning, pest control); total bookings recorded for all (1 to 4–10). The anchor went fine for 5 of 6. Notes are stored only as anonymised P1–P6. All 6 also tested the MVP in the same call.</p>
+<p><strong>24 needs since the anchor booking:</strong> Urban Company came to mind for <strong>8 of 24</strong> and was used first for <strong>4</strong>. For <strong>6 of 24</strong> they didn&#39;t know it offers the service. <strong>17 of 24</strong> were reactive, left until urgent, or postponed.</p>
+<table>
+<thead>
+<tr>
+<th>Engine finding</th>
+<th>Interviews</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>O5: continuity and the next need (only 10 public items)</td>
+<td><strong>Validated:</strong> after a booking that went fine, UC is filed under that one job</td>
+</tr>
+<tr>
+<td>O6: leakage to local providers</td>
+<td><strong>Validated, and wider than the engine saw:</strong> local contacts, building, brand AMC, the maid, a spouse&#39;s contacts</td>
+</tr>
+<tr>
+<td>O3: scope and price clarity</td>
+<td><strong>Stronger than the engine ranked it:</strong> a surprise charge on the first job made the local contact the default (P3)</td>
+</tr>
+<tr>
+<td>Recall alone wins the next job</td>
+<td><strong>Challenged:</strong> for urgent needs the fastest nearby contact wins (fulfilment speed is out of scope)</td>
+</tr>
+</tbody></table>
+<p><strong>MVP tests:</strong> 5 of 6 reached a plan. <strong>5 of 6 found a need they hadn&#39;t planned for.</strong> Useful 4.0/5, trust in dates 3.4/5, pushy 1.6/5 (lower is better), among the 5 who saw a plan. <strong>32% of plan items were rejected as not needed</strong> (guardrail ≤ 15%); 5 of those 8 were &quot;someone else handles this&quot;.</p>
+<p><strong>Changes made because of this (12 Dec, live):</strong> &quot;already handled by someone else&quot; ticks, enforced by the server; plan button always visible; &quot;not sure is fine&quot; hint; bathroom interval lengthened to every 4–6 months; typical gap shown on every item.</p>
+<p><strong>Human correction of the AI:</strong> the first live run of the &quot;covered&quot; feature, on 12 Dec, over-corrected. The model listed every covered category as not needed, including ones the home didn&#39;t have, and dropped a reported cockroach problem. The instruction was rewritten and the server now keeps reported problems. Re-tested live: the problem was kept, with &quot;Ask your building or society first&quot;.</p>
 <h2>7. Limits</h2>
 <ul>
 <li>Public data can&#39;t show silent churn; interviews are the only direct evidence for O5.</li>
@@ -281,7 +306,7 @@
 <li>MVP maintenance intervals are rule-of-thumb assumptions, labelled as such in the product.</li>
 </ul>
 
-<footer>Student project for a product management course; not affiliated with Urban Company. Built from public sources only. Last built 2026-12-10.</footer>
+<footer>Student project for a product management course; not affiliated with Urban Company. Built from public sources only. Last built 2026-12-12.</footer>
 </main>
 </body>
 </html>
