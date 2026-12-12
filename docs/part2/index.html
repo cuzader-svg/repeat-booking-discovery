@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Part 2: Metric decomposition and sizing</title>
+<style>
+  :root { --fg:#1a1a1a; --muted:#555; --line:#d9d9d9; --accent:#0072B2; --soft:#f5f7fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--fg); }
+  main { max-width:980px; margin:0 auto; padding:24px 18px 64px; }
+  nav { font-size:15px; margin-bottom:8px; }
+  h1 { font-size:28px; line-height:1.25; margin:8px 0 12px; }
+  h2 { font-size:22px; margin:36px 0 10px; padding-top:12px; border-top:1px solid var(--line); }
+  h3 { font-size:18px; margin:22px 0 8px; }
+  a { color:var(--accent); }
+  table { border-collapse:collapse; width:100%; margin:12px 0; font-size:15px; display:block; overflow-x:auto; }
+  th, td { border:1px solid var(--line); padding:6px 9px; text-align:left; vertical-align:top; }
+  th { background:var(--soft); }
+  code, pre { background:var(--soft); border-radius:4px; font-size:14px; }
+  code { padding:1px 5px; } pre { padding:10px 12px; overflow-x:auto; }
+  blockquote { margin:12px 0; padding:4px 14px; border-left:3px solid var(--line); color:#333; background:var(--soft); }
+  hr { border:0; border-top:2px solid var(--line); margin:40px 0 8px; }
+  em { color:var(--muted); }
+  ul.docs li { margin:8px 0; }
+  footer { margin-top:48px; font-size:14px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../../">Discovery engine</a> · <a href="../../evidence/">AI Evidence Log</a> · <a href="../../docs/">All project documents</a> · <a href="https://home-upkeep-planner.vercel.app" target="_blank" rel="noopener noreferrer">Live MVP</a></nav>
+<h1>Part 2: Breaking down the 90-day repeat metric</h1>
+<p><em>Written before the interviews and approved at Checkpoint A (10 Dec). After the interviews (12 Dec): the segment and O5 were confirmed: Urban Company didn&#39;t come to mind for 16 of 24 needs (<a href="../interviews/">interview synthesis</a>). What +1 point is worth is sized at the end of this page.</em></p>
+<h2>The metric</h2>
+<p><strong>90-day repeat rate (R90)</strong> = anchor customers with ≥1 qualifying later booking completed within 90 days ÷ all anchor customers in the chosen month</p>
+<ul>
+<li><strong>Anchor customer:</strong> first completed booking in the month is in a core category (InstaHelp excluded). Counted once.</li>
+<li><strong>Qualifying later booking:</strong> completed, in any category (InstaHelp counts as a <em>later</em> booking; the brief only excludes it as an anchor), and not a redo, warranty claim or refunded booking.</li>
+</ul>
+<h2>Decomposition</h2>
+<p>A customer books again within 90 days only if each link in this chain holds:</p>
+<pre><code>R90 = Σ over the needs a household has in the 90 days after the anchor:
+      P(need arises) × P(need is recognised in time) × P(Urban Company comes to mind)
+      × P(they choose Urban Company over the alternatives) × P(booking completes and qualifies)
+</code></pre>
+<p>It splits into two routes to a second booking:</p>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>What has to happen</th>
+<th>Natural fit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>A. Same-category recurrence</strong></td>
+<td>The anchor service comes due again within 90 days</td>
+<td>High-cadence categories: salon and grooming (weeks), recurring cleaning. Low fit for AC service, pest control, painting and appliance repair, which come due every 3 to 12 months or when something breaks.</td>
+</tr>
+<tr>
+<td><strong>B. Cross-category</strong></td>
+<td>A <em>different</em> household need arises and Urban Company is used for it</td>
+<td>Every category. <strong>This is the only route for customers whose anchor is a low-cadence category.</strong></td>
+</tr>
+</tbody></table>
+<h3>Product outcomes and user behaviours, by link</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Link (product outcome)</th>
+<th>User behaviour behind it</th>
+<th>Can a customer-side product influence it within the brief?</th>
+<th>How to measure from customer reports or public data</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>Need occurrence</strong></td>
+<td>Things break; hair grows; homes get dirty; seasons change</td>
+<td><strong>No.</strong> Life events. (Indirectly yes: telling people about upkeep they don&#39;t know they need, e.g. AC service before summer, pest follow-up.)</td>
+<td>Interviews: list every household service needed in the 90 days after the anchor. Maintenance intervals <em>(rule-of-thumb assumptions, labelled as such in the product)</em>.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Need recognition and timing</strong></td>
+<td>Planned vs reactive vs avoided; noticing upkeep is due before it becomes a breakdown</td>
+<td><strong>Yes.</strong> Reminders and a home-upkeep plan built from what the customer tells us.</td>
+<td>Interviews: classify each need as planned, reactive or avoided. Engine: only a handful of public posts mention planned upkeep.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Recall and consideration</strong></td>
+<td>Who they turn to: the Urban Company app, a local person, a neighbour, a WhatsApp or society group, family, another app, the brand&#39;s own service</td>
+<td><strong>Yes.</strong> Knowing that Urban Company covers category X; a saved, trusted professional; carrying trust from the anchor booking into a new category.</td>
+<td>Interviews: &quot;When you needed X, who or what did you turn to first?&quot; Engine: outside-app tags (other apps 12, local 8, family 3).</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Choice and conversion</strong></td>
+<td>Comparing price with local options, slot availability, getting the same professional, clarity on what&#39;s included</td>
+<td><strong>Partly.</strong> Clarity on scope and what&#39;s included: yes. Price and supply: no (out of bounds).</td>
+<td>Interviews: stated reasons for choosing. Engine: price and upsell (76 core items), same-professional mentions.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Fulfilment and qualification</strong></td>
+<td>The booking happens; it isn&#39;t a redo or refunded</td>
+<td><strong>No.</strong> Operations and professional supply (out of bounds).</td>
+<td>Engine: no-show and refund themes (103 core items in O1). Q2 FY27 letter: lower cancellations on Instant.</td>
+</tr>
+<tr>
+<td>0</td>
+<td><strong>Anchor experience</strong> (feeds every link)</td>
+<td>Quality, conduct, after-the-job resolution</td>
+<td><strong>Mostly no</strong> (professional-side). Expectation-setting and after-the-job self-service: yes.</td>
+<td>Engine: 336 of 597 core items describe a bad experience. Interviews: what they expected after the job.</td>
+</tr>
+</tbody></table>
+<h3>What the product can and can&#39;t move</h3>
+<ul>
+<li><strong>Can move from the customer&#39;s side:</strong> link 2 (recognising a need in time), link 3 (Urban Company coming to mind, including for a new category), and the clarity half of link 4.</li>
+<li><strong>Can&#39;t move:</strong> link 1 (whether a need arises), link 5 (fulfilment), price, and the professional&#39;s quality and conduct.</li>
+<li><strong>Implication:</strong> the controllable part of R90 is the gap between <em>&quot;a need arose&quot;</em> and <em>&quot;Urban Company was chosen&quot;</em>. That gap matters most for customers whose anchor went fine, because for them links 0 and 5 aren&#39;t the problem.</li>
+</ul>
+<h2>Does the metric behave differently by category, city or household?</h2>
+<p>These are hypotheses. No public data gives R90 by segment.</p>
+<table>
+<thead>
+<tr>
+<th>Cut</th>
+<th>Expected difference</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Anchor category</strong></td>
+<td>High-cadence anchors (salon, recurring cleaning) can repeat through route A. Low-cadence anchors (AC or appliance, pest, painting, plumbing or electrical, deep clean) depend almost entirely on route B. <strong>Expect R90 to be much lower for low-cadence anchors.</strong></td>
+<td>Category cadence is <em>reasoned</em> (assumption). Engine: 23 of 41 returners describe Urban Company as a multi-service app, not one service.</td>
+</tr>
+<tr>
+<td><strong>City tier</strong></td>
+<td>Tier-2 cities: thinner coverage limits links 4 and 5; fewer categories on offer limits route B.</td>
+<td>Q2 FY27 letter: &quot;The next lever is repeat behaviour: expanding assortment beyond base service SKUs in these cities&quot;. App Store: reviewers in Agra, Panvel, Khammam and Mysuru ask for coverage.</td>
+</tr>
+<tr>
+<td><strong>Household</strong></td>
+<td>Families and working couples have more needs per 90 days (link 1 is higher). Owners have more repair needs than renters. Elderly users struggle with the app (links 3 and 4). Households with a regular maid substitute for cleaning.</td>
+<td>Engine: working couples cite convenience; elderly users cite app difficulty; several reviewers compare with their own maid. <em>Thin.</em></td>
+</tr>
+<tr>
+<td><strong>First channel</strong></td>
+<td>Customers who bought a Native device on Amazon or Flipkart meet Urban Company first through <em>installation</em>, not a chosen service, so they may never see it as a services app.</td>
+<td>Engine: water-purifier and smart-lock installation posts from Amazon and Flipkart buyers. <em>Thin.</em></td>
+</tr>
+</tbody></table>
+<h2>Combined with the engine: where the opportunity is</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Engine evidence volume</th>
+<th>Is this link controllable?</th>
+<th>Explains non-return when nothing went wrong?</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>O1 Booking reliability</td>
+<td>High (103)</td>
+<td>No (link 5)</td>
+<td>No</td>
+<td>Out of scope (operations)</td>
+</tr>
+<tr>
+<td>O2 After-the-job resolution</td>
+<td>Highest (193)</td>
+<td>Partly</td>
+<td>No</td>
+<td>Hygiene; doesn&#39;t explain quiet churn</td>
+</tr>
+<tr>
+<td>O3 Scope and price clarity</td>
+<td>Medium (76)</td>
+<td>Partly (link 4)</td>
+<td>Partly</td>
+<td>Secondary</td>
+</tr>
+<tr>
+<td>O4 Professional quality</td>
+<td>Medium (75)</td>
+<td>No</td>
+<td>No</td>
+<td>Out of bounds</td>
+</tr>
+<tr>
+<td><strong>O5 Continuity and the next need</strong></td>
+<td><strong>Very low (10), a blind spot</strong></td>
+<td><strong>Yes (links 2 + 3)</strong></td>
+<td><strong>Yes</strong></td>
+<td><strong>Primary: validated in interviews (16 of 24 needs never reached UC)</strong></td>
+</tr>
+<tr>
+<td>O6 Leakage to local providers and other apps</td>
+<td>Low (19)</td>
+<td>Partly (link 3)</td>
+<td>Yes</td>
+<td>Secondary: it&#39;s where the next booking goes instead</td>
+</tr>
+</tbody></table>
+<p><strong>Highest-potential opportunity (to validate):</strong> after a booking that went fine, customers, especially those whose anchor was a low-cadence category, don&#39;t connect their <em>next</em> household need to Urban Company, or don&#39;t notice it&#39;s due until it becomes urgent. So the next job goes to whoever is closest to hand (the local person, the society WhatsApp group, a family recommendation). The failure is in links 2 and 3, not in the service.</p>
+<h2>Segment and opportunity area chosen for the interviews (approved at Checkpoint A)</h2>
+<ul>
+<li><strong>Segment:</strong> urban households whose most recent Urban Company booking (in the last 6 months) was in a <strong>home-care category</strong> (cleaning, AC or appliance, plumbing, electrical or carpentry, pest) and <strong>went fine</strong>. Mix of 1 to 3 total bookings (&quot;early&quot;) and 4+ (&quot;established&quot;).</li>
+<li><strong>Why home care:</strong> it&#39;s the biggest set of low-cadence anchors, so route B (cross-category) is the only path to a second booking, and the household keeps generating needs.</li>
+<li><strong>Contrast built in:</strong> 3 who didn&#39;t book again within 90 days vs 2 or 3 who did. Include at least one salon or grooming user as a high-cadence comparison, if recruiting allows.</li>
+<li><strong>Opportunity area:</strong> O5, continuity and the next need, with O6 (leakage) and O3 (clarity) as the competing explanations the interviews must rule in or out.</li>
+</ul>
+
+<hr>
+<h2>Sizing: what +1 point of 90-day repeat is worth (deck slide 4)</h2>
+<p>All inputs come from Urban Company&#39;s Q2 FY27 shareholders&#39; letter (NSE filing, 16 Oct 2026; IR-3 in the engine&#39;s source log), section <strong>2.3 India Consumer Services (Ex InstaHelp)</strong>, which matches the brief&#39;s scope (InstaHelp excluded). Everything else is marked as an assumption.</p>
+<h2>Inputs from the filing</h2>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Value</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Annual transacting users, Q2 FY27</td>
+<td>8,585 thousand (≈ 8.6 million)</td>
+<td>Table 2.3, operating metrics; also text Q4 answer: &quot;grew 22.4% YoY to 8.6 million&quot;</td>
+</tr>
+<tr>
+<td>Net transaction value, FY26</td>
+<td>₹3,167 Cr</td>
+<td>Table 2.3, financial metrics, FY26 column</td>
+</tr>
+<tr>
+<td>Annual transacting users, FY26</td>
+<td>7,615 thousand</td>
+<td>Table 2.3, operating metrics, FY26 column</td>
+</tr>
+</tbody></table>
+<h2>Working</h2>
+<ol>
+<li><strong>Yearly spend per user (FY26)</strong> = ₹3,167 Cr ÷ 7.615 million = ₹31,670,000,000 ÷ 7,615,000 ≈ <strong>₹4,159</strong> <em>(computed)</em></li>
+<li><strong>Customers per +1 point</strong> = 8,585,000 × 1% ≈ <strong>85,850 ≈ 86,000</strong> <em>(computed)</em></li>
+<li><strong>Value of one extra 90-day booking</strong> = ₹4,159 ÷ 4 ≈ <strong>₹1,040</strong> <em>(assumption B below)</em></li>
+<li><strong>Value of +1 point</strong> = 85,850 × ₹1,040 ≈ ₹8.9 Cr ≈ <strong>₹9 Cr of transaction value a year</strong> <em>(computed from 2 and 3)</em>. For scale: ≈ 0.3% of FY26 NTV (₹3,167 Cr).</li>
+</ol>
+<h2>Assumptions (stated on the slide)</h2>
+<ul>
+<li><strong>A. Every annual user counts as an anchor customer.</strong> The 90-day rate is measured on customers with a completed core-category anchor booking; annual transacting users include everyone who booked in the last 12 months. So 86,000 is an <strong>upper bound</strong>; the true anchor base is smaller.</li>
+<li><strong>B. One extra 90-day booking is worth a quarter of a user&#39;s yearly spend.</strong> 90 days ≈ one quarter of the year. The filing doesn&#39;t report order value for this segment, so this is a proxy; the pilot would measure the real value.</li>
+</ul>
+<h2>What it is not</h2>
+<ul>
+<li>Not a forecast of what the planner will achieve. It sizes the stake for each point the pilot might move, so the ship/stop rule on slide 9 has a scale.</li>
+<li>No revenue, margin or cost claim: transaction value (NTV) only, as reported.</li>
+</ul>
+
+<footer>Student project for a product management course; not affiliated with Urban Company. Respondents appear only as P1–P6. Last built 2026-12-12.</footer>
+</main>
+</body>
+</html>

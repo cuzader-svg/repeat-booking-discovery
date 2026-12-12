@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Part 7: Success metrics</title>
+<style>
+  :root { --fg:#1a1a1a; --muted:#555; --line:#d9d9d9; --accent:#0072B2; --soft:#f5f7fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--fg); }
+  main { max-width:980px; margin:0 auto; padding:24px 18px 64px; }
+  nav { font-size:15px; margin-bottom:8px; }
+  h1 { font-size:28px; line-height:1.25; margin:8px 0 12px; }
+  h2 { font-size:22px; margin:36px 0 10px; padding-top:12px; border-top:1px solid var(--line); }
+  h3 { font-size:18px; margin:22px 0 8px; }
+  a { color:var(--accent); }
+  table { border-collapse:collapse; width:100%; margin:12px 0; font-size:15px; display:block; overflow-x:auto; }
+  th, td { border:1px solid var(--line); padding:6px 9px; text-align:left; vertical-align:top; }
+  th { background:var(--soft); }
+  code, pre { background:var(--soft); border-radius:4px; font-size:14px; }
+  code { padding:1px 5px; } pre { padding:10px 12px; overflow-x:auto; }
+  blockquote { margin:12px 0; padding:4px 14px; border-left:3px solid var(--line); color:#333; background:var(--soft); }
+  hr { border:0; border-top:2px solid var(--line); margin:40px 0 8px; }
+  em { color:var(--muted); }
+  ul.docs li { margin:8px 0; }
+  footer { margin-top:48px; font-size:14px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../../">Discovery engine</a> · <a href="../../evidence/">AI Evidence Log</a> · <a href="../../docs/">All project documents</a> · <a href="https://home-upkeep-planner.vercel.app" target="_blank" rel="noopener noreferrer">Live MVP</a></nav>
+<h1>Part 7: Success metrics, Home Upkeep Planner</h1>
+<p><strong>Setting assumed for measurement:</strong> the planner as it would ship inside the customer&#39;s own journey. It&#39;s offered on the booking-completed screen and in the bookings tab after a completed core-category anchor. The live prototype can&#39;t measure most of this (it stores nothing, and its feedback buttons stay in the browser), so these are the metrics for a pilot. <strong>Every target below is an assumption to be calibrated in the pilot</strong>, not a known benchmark.</p>
+<h2>1. Business metric</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Definition</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Incremental R90</strong></td>
+<td>R90 (Part 2: share of core-category anchor customers with ≥ 1 qualifying completed booking within 90 days; no redos, warranty claims or refunds) for customers <strong>offered</strong> the planner, minus R90 for a randomised <strong>holdout</strong> not offered it</td>
+<td>The brief&#39;s metric. Measured against a holdout because R90 moves with season and supply. Without a control we can&#39;t credit the planner. Read on <em>offered</em>, not <em>used</em>, so self-selection doesn&#39;t flatter it</td>
+</tr>
+<tr>
+<td>Split by route</td>
+<td>Incremental R90 from <strong>same-category</strong> vs <strong>cross-category</strong> second bookings (Part 2, routes A/B)</td>
+<td>The planner&#39;s theory is mostly route B (low-cadence anchors). If the lift is only route A, the theory is wrong even if R90 rises</td>
+</tr>
+</tbody></table>
+<p>Readout at 90 days after the last cohort&#39;s anchor. Cut by anchor category (high vs low cadence), city tier and new (1–3 bookings) vs established customers.</p>
+<h2>2. Leading indicators (move within days, predict R90)</h2>
+<p>Ordered along the Part 2 chain. Each links to the step it&#39;s meant to move.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Indicator</th>
+<th>Definition</th>
+<th>Link it moves</th>
+<th>Why it predicts R90</th>
+<th>Starting target (assumption)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>L1</td>
+<td><strong>Plan adoption</strong></td>
+<td>Eligible anchor customers who generate a plan within 7 days of completion ÷ eligible anchor customers offered it</td>
+<td>entry</td>
+<td>Nothing downstream happens without it</td>
+<td>≥ 15%</td>
+</tr>
+<tr>
+<td>L2</td>
+<td><strong>Plan accepted</strong></td>
+<td>Plans where the customer rejects none or at most 1 item ÷ plans generated (from the &quot;Is anything wrong?&quot; control)</td>
+<td>2</td>
+<td>A plan people disagree with won&#39;t be acted on</td>
+<td>≥ 70%</td>
+</tr>
+<tr>
+<td>L3</td>
+<td><strong>New need surfaced</strong></td>
+<td>Plans where the customer marks ≥ 1 item as &quot;hadn&#39;t planned this&quot; ÷ plans generated</td>
+<td>2 (recognised in time)</td>
+<td>Tests the core claim that the gap is <em>recognition</em>, not service quality</td>
+<td>≥ 40%</td>
+</tr>
+<tr>
+<td>L4</td>
+<td><strong>Reminder saved</strong></td>
+<td>Plans with ≥ 1 reminder saved (calendar or in-app) ÷ plans generated</td>
+<td>2 → 3</td>
+<td>The reminder carries the plan to the moment the need is due</td>
+<td>≥ 30%</td>
+</tr>
+<tr>
+<td>L5</td>
+<td><strong>Return at the due moment</strong></td>
+<td>Reminders that lead to opening the plan or the app within ± 7 days of firing ÷ reminders fired</td>
+<td>3 (UC comes to mind)</td>
+<td>This is the &quot;right moment&quot; itself (see §4a)</td>
+<td>≥ 25%</td>
+</tr>
+<tr>
+<td>L6</td>
+<td><strong>Cross-category consideration</strong></td>
+<td>Plan-driven app sessions that view a category <strong>different from the anchor</strong> ÷ plan-driven sessions</td>
+<td>3</td>
+<td>Route B is the only path to a second booking for low-cadence anchors</td>
+<td>≥ 50%</td>
+</tr>
+</tbody></table>
+<h2>3. Guardrails (must not get worse; breach means pause or roll back)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Guardrail</th>
+<th>Definition</th>
+<th>Protects against</th>
+<th>Threshold (assumption)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>G1</td>
+<td><strong>&quot;Not needed&quot; rejections</strong></td>
+<td>Plan items the customer marks &quot;not needed for my home&quot; ÷ all items shown</td>
+<td>Recommending services people don&#39;t need (§4b)</td>
+<td>≤ 15% of items</td>
+</tr>
+<tr>
+<td>G2</td>
+<td><strong>Early booking rate</strong></td>
+<td>Plan-driven bookings made <strong>before</strong> the item&#39;s due window opens ÷ plan-driven bookings</td>
+<td>Pulling demand forward and calling it a new booking</td>
+<td>Not above the holdout&#39;s booking-lead-time baseline</td>
+</tr>
+<tr>
+<td>G3</td>
+<td><strong>Quality of plan-driven bookings</strong></td>
+<td>Redo, warranty-claim, refund and cancellation rate of plan-driven bookings vs non-plan bookings in the same category</td>
+<td>Converting people who weren&#39;t ready, or the wrong service</td>
+<td>No worse than baseline</td>
+</tr>
+<tr>
+<td>G4</td>
+<td><strong>Pushiness / trust</strong></td>
+<td>Share rating &quot;felt pushy&quot; ≥ 4/5 · &quot;plan&quot; or &quot;reminder&quot; complaints in support or reviews · notification opt-outs</td>
+<td>Annoyance that damages the brand and future R90</td>
+<td>Pushy ≥ 4/5 ≤ 10%; opt-outs no higher than holdout</td>
+</tr>
+<tr>
+<td>G5</td>
+<td><strong>Route neutrality</strong></td>
+<td>Items showing DIY + own provider + app options ÷ items shown (enforced by the validator) · items with any price or offer wording</td>
+<td>Sliding into a sales channel; breaking the brief&#39;s no-pricing rule</td>
+<td>100% and 0 (hard rules)</td>
+</tr>
+<tr>
+<td>G6</td>
+<td><strong>Holdout R90 unchanged</strong></td>
+<td>Holdout R90 vs the same months last year</td>
+<td>Contamination or a seasonal swing being misread as lift</td>
+<td>Flag a &gt; 2 pt swing for review</td>
+</tr>
+<tr>
+<td>G7</td>
+<td><strong>Reliability and privacy</strong></td>
+<td>p95 time to plan · error rate · plans where personal data was detected and blocked · personal data stored (must be zero)</td>
+<td>A slow or failing tool, or a privacy incident</td>
+<td>p95 ≤ 45 s; errors ≤ 3%; zero stored</td>
+</tr>
+</tbody></table>
+<h2>4. The two questions the brief asks</h2>
+<h3>(a) Is it the right tool at the right moment?</h3>
+<p>&quot;Right moment&quot; has two parts: the <strong>offer</strong> (right after a booking that went fine) and the <strong>nudge</strong> (when each item comes due). They&#39;re measured separately:</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Metric</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Is right after the anchor the moment people want this?</td>
+<td>L1 by offer timing: completion screen vs +3 days vs +14 days (A/B)</td>
+<td>If adoption peaks later, move the offer</td>
+</tr>
+<tr>
+<td>Do due windows match when needs really arise?</td>
+<td><strong>Window hit rate:</strong> of later needs the customer reports or books (any provider, from a 2-question follow-up at day 90), the share that fell inside a plan item&#39;s window</td>
+<td>Low = the intervals or the seasonal logic are wrong (the knowledge table is rule-of-thumb; see Part 8 R2)</td>
+</tr>
+<tr>
+<td>Does the nudge land at the moment of need?</td>
+<td>L5 return at the due moment; median days from reminder to booking among bookers</td>
+<td>Long gaps mean the reminder is too early</td>
+</tr>
+<tr>
+<td>Is a plan the right tool, or would a single reminder do?</td>
+<td>Arm C: one reminder only, no plan. Compare L5 and incremental R90</td>
+<td>If the reminder alone matches the plan, ship the simpler tool</td>
+</tr>
+</tbody></table>
+<h3>(b) Is it pushing people towards services they don&#39;t need?</h3>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Measured over-recommendation</td>
+<td>G1 &quot;not needed&quot; rejections; G2 early bookings; G3 quality of plan-driven bookings</td>
+</tr>
+<tr>
+<td>Built-in restraint (design, verified in logs)</td>
+<td>Every plan has a <strong>&quot;Not needed yet&quot;</strong> list. Items without a symptom or interval are only shown if the customer described a symptom (<code>symptom_only</code>). Max 6 items. DIY and own-provider routes always shown. No prices or offers (validator-enforced)</td>
+</tr>
+<tr>
+<td>Audit</td>
+<td>Monthly sample of 100 plans rated by a reviewer against the customer&#39;s input: share of items not justified by the input or the interval table. Target ≤ 5% (assumption)</td>
+</tr>
+<tr>
+<td>Counter-metric pairing</td>
+<td>Read incremental R90 only <strong>alongside</strong> G1–G3. A lift with G1 or G2 breached is not a success</td>
+</tr>
+</tbody></table>
+<h2>5. What the prototype can show today (for the deck)</h2>
+<ul>
+<li>In user tests (Part 6): L2 (accepted), L3 (new need), the pushy and trust ratings (G4) and route choice (L6 proxy) for 3–6 people. These are directional only.</li>
+<li>From the live tool: every plan returns a &quot;Not needed yet&quot; list and three routes per item (G5), and the validator rejects price or offer wording. Personal-data blocking is tested (G7).</li>
+</ul>
+
+<footer>Student project for a product management course; not affiliated with Urban Company. Respondents appear only as P1–P6. Last built 2026-12-12.</footer>
+</main>
+</body>
+</html>

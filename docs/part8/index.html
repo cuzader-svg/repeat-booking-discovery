@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Part 8: Risks</title>
+<style>
+  :root { --fg:#1a1a1a; --muted:#555; --line:#d9d9d9; --accent:#0072B2; --soft:#f5f7fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--fg); }
+  main { max-width:980px; margin:0 auto; padding:24px 18px 64px; }
+  nav { font-size:15px; margin-bottom:8px; }
+  h1 { font-size:28px; line-height:1.25; margin:8px 0 12px; }
+  h2 { font-size:22px; margin:36px 0 10px; padding-top:12px; border-top:1px solid var(--line); }
+  h3 { font-size:18px; margin:22px 0 8px; }
+  a { color:var(--accent); }
+  table { border-collapse:collapse; width:100%; margin:12px 0; font-size:15px; display:block; overflow-x:auto; }
+  th, td { border:1px solid var(--line); padding:6px 9px; text-align:left; vertical-align:top; }
+  th { background:var(--soft); }
+  code, pre { background:var(--soft); border-radius:4px; font-size:14px; }
+  code { padding:1px 5px; } pre { padding:10px 12px; overflow-x:auto; }
+  blockquote { margin:12px 0; padding:4px 14px; border-left:3px solid var(--line); color:#333; background:var(--soft); }
+  hr { border:0; border-top:2px solid var(--line); margin:40px 0 8px; }
+  em { color:var(--muted); }
+  ul.docs li { margin:8px 0; }
+  footer { margin-top:48px; font-size:14px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../../">Discovery engine</a> · <a href="../../evidence/">AI Evidence Log</a> · <a href="../../docs/">All project documents</a> · <a href="https://home-upkeep-planner.vercel.app" target="_blank" rel="noopener noreferrer">Live MVP</a></nav>
+<h1>Part 8: Risks specific to the Home Upkeep Planner</h1>
+<p>Scored <strong>likelihood × impact</strong> (H/M/L), with the mitigation in the prototype today and what a pilot would add. Generic risks that apply to any feature are left out.</p>
+<h2>A. Is the core bet right?</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Risk</th>
+<th>L × I</th>
+<th>Why it&#39;s specific to this solution</th>
+<th>Mitigation now</th>
+<th>Pilot mitigation / kill signal</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R1</td>
+<td><strong>The problem isn&#39;t recognition.</strong> People who don&#39;t return after a booking that went fine aren&#39;t missing a reminder or a plan; they prefer their local person, or had no further needs</td>
+<td>M × H</td>
+<td>The whole design rests on O5 (links 2–3), which has only <strong>10 supporting items</strong> in the public data (a known blind spot) and a small interview sample</td>
+<td>Interviews and user tests target exactly this (Part 6, H2/H4); the deck states the sample size</td>
+<td>Kill or redesign if L3 &quot;new need surfaced&quot; &lt; 20% <strong>and</strong> the window-hit rate is low. Arm C (reminder only) shows whether the plan adds anything</td>
+</tr>
+<tr>
+<td>R2</td>
+<td><strong>Pulling demand forward, not creating it.</strong> People book the same service earlier and R90 rises, but total bookings don&#39;t</td>
+<td>M × M</td>
+<td>A due-date plan naturally invites early action</td>
+<td>Windows come from interval rules, not the model; &quot;not due within 90 days&quot; items are left off the plan</td>
+<td>Guardrail G2 (early booking rate) and the route A/B split of incremental R90 (Part 7)</td>
+</tr>
+<tr>
+<td>R3</td>
+<td><strong>Showing DIY and &quot;your own provider&quot; sends the next job elsewhere</strong></td>
+<td>M × M</td>
+<td>A neutral plan deliberately shows non-UC routes</td>
+<td>Accepted trade-off: neutrality is what makes the plan trustworthy (H3), and the alternative is a sales flyer</td>
+<td>Measure L6 and incremental R90; if leakage outweighs lift, test the order of options, never by hiding them</td>
+</tr>
+</tbody></table>
+<h2>B. Will the advice be right and safe?</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Risk</th>
+<th>L × I</th>
+<th>Specific because</th>
+<th>Mitigation now</th>
+<th>Pilot mitigation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R4</td>
+<td><strong>Wrong intervals.</strong> Rule-of-thumb gaps (e.g. AC every 90–180 days) don&#39;t fit a given home, climate, appliance or usage</td>
+<td>H × M</td>
+<td>The 18-entry knowledge table is <strong>labelled as an assumption</strong>, not manufacturer guidance</td>
+<td>Shown as a window, not a date; confidence level and a plain-language &quot;Why this date?&quot; per item; city climate adjusts seasonality; footer disclaimer</td>
+<td>Window-hit rate (Part 7 §4a) to recalibrate; source intervals from manufacturer manuals; let customers correct an item</td>
+</tr>
+<tr>
+<td>R5</td>
+<td><strong>The model invents facts or dates</strong></td>
+<td>M × H</td>
+<td>An LLM writes the explanations</td>
+<td><strong>Dates are computed in code</strong> (<code>compute_due_dates</code>), not by the model; server validator rejects unknown service keys, more than 6 items, bad dates and missing fields; the tool trace is visible</td>
+<td>Monthly audit of 100 plans (Part 7 §4b); log validator rejections</td>
+</tr>
+<tr>
+<td>R6</td>
+<td><strong>Unsafe DIY advice</strong> (electrical, gas, high-voltage, chemicals)</td>
+<td>L × H</td>
+<td>Plans suggest DIY routes, and the model can phrase its own (the 10 Dec test added a &quot;vinegar–baking soda&quot; wash that isn&#39;t in the table)</td>
+<td>The table gives <strong>no DIY</strong> for electrical checks, AC gas/repair, geysers, termites or waterproofing. <strong>Since 11 Dec the server replaces any model-written DIY option with the table&#39;s text, or removes it</strong> (verified live)</td>
+<td>Add a safety line for electrical and gas items</td>
+</tr>
+<tr>
+<td>R7</td>
+<td><strong>Symptoms of a real fault treated as routine upkeep</strong> (e.g. tripping, a gas smell)</td>
+<td>L × H</td>
+<td>People describe symptoms in free text</td>
+<td><code>symptom_only</code> keys mean faults are flagged as &quot;you noticed a problem&quot;, never scheduled</td>
+<td>Add &quot;get this checked now&quot; wording for safety symptoms</td>
+</tr>
+</tbody></table>
+<h2>C. Will people trust it?</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Risk</th>
+<th>L × I</th>
+<th>Specific because</th>
+<th>Mitigation now</th>
+<th>Pilot mitigation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R8</td>
+<td><strong>Feels like a disguised upsell</strong></td>
+<td>M × H</td>
+<td>A plan from Urban Company listing more services <em>is</em> a sales list if it&#39;s done badly</td>
+<td>&quot;Not needed yet&quot; list on every plan; max 6 items; no prices or offers (validator); DIY and own-provider routes always shown</td>
+<td>Guardrails G1, G4, G5; &quot;pushy&quot; rating in tests</td>
+</tr>
+<tr>
+<td>R9</td>
+<td><strong>Reminder fatigue</strong></td>
+<td>M × M</td>
+<td>Value depends on the reminders, which are also what annoys people</td>
+<td>Opt-in only (calendar file per item or all); one reminder per item, 1 day before</td>
+<td>Cap reminders per month; track opt-outs (G4)</td>
+</tr>
+<tr>
+<td>R10</td>
+<td><strong>Effort to describe the home kills adoption</strong></td>
+<td>H × M</td>
+<td>Free text is the only input; most people won&#39;t type a paragraph</td>
+<td>Example chips; short fields; 20-character minimum; the concept app pre-fills the service, date and city from the booking</td>
+<td>In-app: prefill the anchor service and city from the booking (with consent) and ask 3 tap questions instead of free text</td>
+</tr>
+</tbody></table>
+<h2>D. Data, privacy and running costs</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Risk</th>
+<th>L × I</th>
+<th>Specific because</th>
+<th>Mitigation now</th>
+<th>Pilot mitigation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R11</td>
+<td><strong>Personal data sent to a third-party AI</strong></td>
+<td>M × H</td>
+<td>Free text goes to Google&#39;s Gemini API</td>
+<td>Phone, email and PIN-code patterns are blocked before sending; nothing stored server-side; clear notice on the page; no login or account</td>
+<td>Data-processing agreement with no-training terms; strip names and addresses on the server too; retention policy</td>
+</tr>
+<tr>
+<td>R12</td>
+<td><strong>Prompt injection and misuse</strong> (off-topic requests, making it write prices or claims)</td>
+<td>M × L</td>
+<td>Open text box in front of an LLM</td>
+<td>Tools only; model must submit a structured plan; validator rejects price or offer words; unrelated requests get a refusal message</td>
+<td>Abuse logging; stricter input classifier</td>
+</tr>
+<tr>
+<td>R13</td>
+<td><strong>Free-tier unreliability and latency</strong></td>
+<td>H × M</td>
+<td>Seen on 9 Dec: the primary model returned 503 &quot;high demand&quot; with 69-second turns</td>
+<td>Automatic fallback model; per-turn timeouts; friendly errors; progress timer; demo mode if the key is missing; rate limit of 8 per 10 minutes</td>
+<td>Paid tier with an SLA; cache plans for identical inputs; guardrail G7</td>
+</tr>
+<tr>
+<td>R14</td>
+<td><strong>Cost per plan grows faster than value</strong></td>
+<td>L × M</td>
+<td>3–5 model turns per plan</td>
+<td>Small, fast models; at most 8 turns</td>
+<td>Track cost per incremental second booking; cut turns with one combined lookup tool</td>
+</tr>
+</tbody></table>
+<h2>E. Measurement</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Risk</th>
+<th>L × I</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R15</td>
+<td><strong>Self-selection makes the planner look better than it is</strong> (people who plan were going to rebook anyway)</td>
+<td>H × H</td>
+<td>Randomised holdout, read on <em>offered</em> not <em>used</em> (Part 7 §1)</td>
+</tr>
+<tr>
+<td>R16</td>
+<td><strong>Seasonality confounds the readout</strong> (AC before summer, cleaning before Diwali)</td>
+<td>M × M</td>
+<td>Run the holdout through the same months; split the readout by category; compare to last year (G6)</td>
+</tr>
+</tbody></table>
+<p><strong>Top 3 to watch:</strong> R1 (the bet itself), R8 (it reads as an upsell) and R4/R5 (wrong advice). Those three decide whether the feature helps R90 without damaging trust.</p>
+
+<footer>Student project for a product management course; not affiliated with Urban Company. Respondents appear only as P1–P6. Last built 2026-12-12.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Interviews and prototype tests: synthesis (Parts 3 and 6)</title>
+<style>
+  :root { --fg:#1a1a1a; --muted:#555; --line:#d9d9d9; --accent:#0072B2; --soft:#f5f7fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--fg); }
+  main { max-width:980px; margin:0 auto; padding:24px 18px 64px; }
+  nav { font-size:15px; margin-bottom:8px; }
+  h1 { font-size:28px; line-height:1.25; margin:8px 0 12px; }
+  h2 { font-size:22px; margin:36px 0 10px; padding-top:12px; border-top:1px solid var(--line); }
+  h3 { font-size:18px; margin:22px 0 8px; }
+  a { color:var(--accent); }
+  table { border-collapse:collapse; width:100%; margin:12px 0; font-size:15px; display:block; overflow-x:auto; }
+  th, td { border:1px solid var(--line); padding:6px 9px; text-align:left; vertical-align:top; }
+  th { background:var(--soft); }
+  code, pre { background:var(--soft); border-radius:4px; font-size:14px; }
+  code { padding:1px 5px; } pre { padding:10px 12px; overflow-x:auto; }
+  blockquote { margin:12px 0; padding:4px 14px; border-left:3px solid var(--line); color:#333; background:var(--soft); }
+  hr { border:0; border-top:2px solid var(--line); margin:40px 0 8px; }
+  em { color:var(--muted); }
+  ul.docs li { margin:8px 0; }
+  footer { margin-top:48px; font-size:14px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../../">Discovery engine</a> · <a href="../../evidence/">AI Evidence Log</a> · <a href="../../docs/">All project documents</a> · <a href="https://home-upkeep-planner.vercel.app" target="_blank" rel="noopener noreferrer">Live MVP</a></nav>
+<h1>Interviews and prototype tests: synthesis (Parts 3 and 6)</h1>
+<p>Source: the anonymised notes workbook (P1–P6 only; every count below was recomputed from it by script). 6 interviews, 24 needs logged, 6 prototype tests. All interviewees are in Kolkata. The interview kit (guide, screener, consent) is <a href="../part3/">here</a>.</p>
+<h2>Who we spoke to</h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Household</th>
+<th>Rent/own</th>
+<th>Total UC bookings</th>
+<th>Anchor service</th>
+<th>Anything went wrong?</th>
+<th>Booked again ≤ 90 days (from the needs timeline)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>P1</td>
+<td>Flatmates</td>
+<td>Rent</td>
+<td>2–3</td>
+<td>Plumbing</td>
+<td>No</td>
+<td><strong>Yes</strong>: flush tank via UC ~7 weeks later (sheet says &quot;not sure&quot;)</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>With elderly parents</td>
+<td>Own</td>
+<td>4–10</td>
+<td>AC / appliance</td>
+<td>No</td>
+<td><strong>Yes</strong>: electrician ~5 weeks later</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>Family with kids</td>
+<td>Own</td>
+<td>1</td>
+<td>AC / appliance</td>
+<td>Minor (extra gas charge)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>Couple</td>
+<td>Rent</td>
+<td>4–10</td>
+<td>AC / appliance</td>
+<td>No</td>
+<td><strong>Yes</strong>: electrician ~10 weeks later (sheet says &quot;not sure&quot;)</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>Living alone</td>
+<td>Rent</td>
+<td>2–3</td>
+<td>Home cleaning</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>P6</td>
+<td>Family with kids</td>
+<td>Own</td>
+<td>1</td>
+<td>Pest control</td>
+<td>No</td>
+<td>No</td>
+</tr>
+</tbody></table>
+<p><strong>Quotas:</strong> 3 returners · 3 non-returners ✅ · anchor went fine for 5 of 6 ✅ · 4 anchor categories ✅ · total bookings recorded for all ✅.</p>
+<h2>What happened to the 24 needs since the anchor booking</h2>
+<table>
+<thead>
+<tr>
+<th>Who they turned to first</th>
+<th>Needs</th>
+<th></th>
+<th>Planned or not</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Urban Company</td>
+<td><strong>4 (17%)</strong></td>
+<td></td>
+<td>Reactive</td>
+<td>11</td>
+</tr>
+<tr>
+<td>Local person / own contact</td>
+<td>6</td>
+<td></td>
+<td>Avoided until urgent</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Did it themselves</td>
+<td>4</td>
+<td></td>
+<td>Planned</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Brand&#39;s own service</td>
+<td>3</td>
+<td></td>
+<td>Postponed / not done</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Left it</td>
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Society / WhatsApp group</td>
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Another app / neighbour or family</td>
+<td>1 / 1</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Urban Company didn&#39;t come to mind for 16 of 24 needs (67%)</strong>, though every interviewee had used it before.</li>
+<li><strong>For 6 of 24 needs (25%), they didn&#39;t know Urban Company offers the service:</strong> pest control, RO purifier (×2), termite, chimney, waterproofing.</li>
+<li><strong>17 of 24 needs (71%) were reactive, avoided until urgent, or postponed.</strong> Only P2 tracks upkeep in a calendar; 3 of 6 say nobody tracks it.</li>
+</ul>
+<h2>Findings vs the AI discovery engine</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Finding</th>
+<th>Evidence</th>
+<th>vs engine</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F1</td>
+<td><strong>After a booking that went fine, Urban Company is filed under the one job they booked.</strong> The next, different need never reaches the app</td>
+<td>UC not in mind for 16/24 needs. P4: <em>&quot;For AC and the electrician I opened the app. Chimney, purifier, I didn&#39;t even know they do it.&quot;</em> P6: <em>&quot;It&#39;s a once a year thing, so why book again?&quot;</em> P5 files UC under &quot;big jobs&quot;</td>
+<td><strong>Validated</strong> O5 (continuity and the next need), which public data could barely see: 10 of 597 items</td>
+</tr>
+<tr>
+<td>F2</td>
+<td><strong>Not knowing the range is a concrete gap, not a vague one:</strong> 6 needs went elsewhere because they didn&#39;t know UC did it</td>
+<td>P4 saw a UC chimney banner a week after paying the brand technician</td>
+<td><strong>Validated and sharpened:</strong> the engine couldn&#39;t measure category awareness</td>
+</tr>
+<tr>
+<td>F3</td>
+<td><strong>Upkeep is untracked and reactive</strong>, so needs surface as urgent or get postponed</td>
+<td>17/24 reactive, avoided or postponed. P5 kept saying &quot;next weekend&quot; for AC service until the season passed. P2: <em>&quot;If it told me in October, the geyser wouldn&#39;t have died in November.&quot;</em></td>
+<td><strong>Validated</strong> link 2 (recognised in time)</td>
+</tr>
+<tr>
+<td>F4</td>
+<td><strong>Many needs are already owned by someone else:</strong> landlord, building pest control, brand AMC or warranty, the maid, a spouse&#39;s contacts</td>
+<td>P1 landlord; P2 Kent AMC; P4 building pest control; P6 wife&#39;s electrician, maid; P5 caretaker</td>
+<td><strong>New:</strong> the engine only saw 23 outside-app mentions. Changes the segment: renters and society residents have fewer needs that UC can win</td>
+</tr>
+<tr>
+<td>F5</td>
+<td><strong>For urgent needs, the nearest contact wins on speed</strong></td>
+<td>P2 geyser: next-morning slot vs local electrician in 1 hour. P5 sink: caretaker&#39;s plumber in 20 minutes</td>
+<td><strong>Challenges</strong> the idea that recall alone wins the next job. Fulfilment speed is outside our scope, so a plan can help only with <strong>planned</strong> needs</td>
+</tr>
+<tr>
+<td>F6</td>
+<td><strong>A billing surprise on the first job makes the local contact the default for everything after</strong></td>
+<td>P3: gas top-up added 2,500, then local for all later needs. P1 and P3 asked for full prices up front</td>
+<td><strong>Validated</strong> O3 (clarity), and stronger than the engine ranked it. Prices themselves are out of bounds; showing them up front is a clarity question</td>
+</tr>
+<tr>
+<td>F7</td>
+<td><strong>Trust and safety pull people back</strong>, especially with elderly parents</td>
+<td>P2: <em>&quot;App people are verified and come on time.&quot;</em> P2 wants the same electrician again</td>
+<td><strong>Validated</strong> the engine&#39;s returner themes (trust, same professional). P2 is the counter-case to the hypothesis</td>
+</tr>
+</tbody></table>
+<p><strong>Hypothesis</strong> (&quot;customers whose booking went fine don&#39;t connect their next need to UC&quot;): supported by 3 (P4, P5, P6), mixed for 2 (P1, P3: price drives it), challenged by 1 (P2: safety drives repeat use).</p>
+<h2>Prototype test results (Part 6)</h2>
+<p>5 of 6 reached a plan (P3 dropped at &quot;About your home&quot; when the call was cut short). Ratings for the 5 who saw a plan, with all 6 in brackets.</p>
+<table>
+<thead>
+<tr>
+<th>Hypothesis</th>
+<th>Result</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>H1: makes a plan in &lt; 2 min, unaided</td>
+<td>Median 2.0 min; 3 unaided, 2 needed a hint, 1 couldn&#39;t finish</td>
+<td><strong>Mixed.</strong> Free-text effort (P3, P6: &quot;is &#39;not sure&#39; allowed?&quot;) and the button below the fold (P4)</td>
+</tr>
+<tr>
+<td>H2: surfaces a need they hadn&#39;t planned</td>
+<td><strong>5 of 6</strong> (water tank, geyser before winter, chimney, AC before summer, waterproofing before monsoon)</td>
+<td><strong>Supported</strong></td>
+</tr>
+<tr>
+<td>H3: dates trusted, not pushy</td>
+<td>Useful 4.0 (3.8) · trust 3.4 (3.2) · pushy 1.6 (1.8)</td>
+<td><strong>Not pushy ✅, trust too low ⚠️.</strong> P5&#39;s trust dropped after a bathroom deep clean every 3 months: <em>&quot;Who does that?&quot;</em></td>
+</tr>
+<tr>
+<td>H4: UC stays in consideration</td>
+<td>UC for 3 · own person 2 · DIY 1</td>
+<td><strong>Partly supported</strong></td>
+</tr>
+<tr>
+<td>H5: wants reminders</td>
+<td>Yes 2 · maybe 2 · no 2</td>
+<td><strong>Mixed</strong></td>
+</tr>
+</tbody></table>
+<p><strong>Guardrail breach (Part 7, G1):</strong> 8 of 25 plan items (32%) were rejected as not needed (target ≤ 15%). <strong>5 of the 8 were &quot;someone else already handles this&quot;</strong> (landlord ×2, Kent AMC, building pest control, own electrician). The others: bathroom interval too frequent, pest control, salon &quot;not home stuff&quot;.</p>
+<h2>What changes in the MVP (≤ 3, tied to evidence)</h2>
+<ol>
+<li><strong>&quot;Already covered&quot; input.</strong> Rent vs own, plus quick ticks for landlord, building, brand AMC and my own person; covered items move to &quot;Not needed yet&quot; with the reason. Targets F4 and the 32% rejection rate.</li>
+<li><strong>Less typing, button always visible.</strong> Allow &quot;not sure&quot; for when things were last done (it&#39;s already handled in code, but the form doesn&#39;t say so); keep &quot;Plan my next 90 days&quot; visible. Targets H1.</li>
+<li><strong>Believable intervals.</strong> Lengthen the bathroom deep-clean interval to every 3–6 months, and show the reason for each window. Targets H3 trust.</li>
+</ol>
+<p><strong>Shipped 12 Dec (live, tested on mobile):</strong></p>
+<ol>
+<li>✅ &quot;Already handled by someone else?&quot; ticks (landlord · building/society · purifier AMC · AC AMC · help at home). The server moves covered routine items to &quot;Not needed yet&quot;. A problem the customer reported stays on the plan, with &quot;Ask [who] first&quot; added as the first option. Live test with a renter profile: cockroach problem kept, plus &quot;ask your building first&quot;; AC, geyser, tank and plumbing listed as the landlord&#39;s or the building&#39;s.</li>
+<li>✅ The plan button stays visible on mobile (sticky); a &quot;not sure is fine&quot; hint under the home details.</li>
+<li>✅ Bathroom deep clean now every 4–6 months (was 1–3). Every item explains its date under &quot;Why this date?&quot;. Since 13 Dec this is written by the server in plain words from checked facts: the rule of thumb, the customer&#39;s last-done date and own words, and at most one real calendar moment.</li>
+</ol>
+<p><strong>Heard, but outside the brief:</strong> prices on the plan (P1: pricing data and changes are out of bounds); booking the same electrician (P2: professional-side); faster slots (P2, P5: operations).</p>
+<h2>Problem statement draft (for Part 4)</h2>
+<blockquote>
+<p><strong>Home-care customers whose Urban Company booking went fine treat it as a specialist for that one job. When the next, different home need comes up, usually unplanned and often urgent, they either don&#39;t know or don&#39;t remember that Urban Company covers it, so it goes to whoever is closest: a local contact, the building, the brand, the maid, or nobody.</strong></p>
+</blockquote>
+<p>Not &quot;bad experience&quot; (5 of 6 anchors went fine) and not &quot;needs an offer&quot;. It&#39;s a recognition and recall gap (links 2–3), which a customer-side product can address for <strong>planned and seasonal</strong> needs.</p>
+<h2>Limits and open questions</h2>
+<ul>
+<li>n = 6, all in Kolkata, mostly the interviewer&#39;s personal contacts. Directional, not representative.</li>
+<li>Dates are self-reported. Two respondents (P2, P4) also gave the month of their <em>first ever</em> booking; the 90-day analysis above counts from the anchor booking they described in the call, using the needs timeline.</li>
+<li>The &quot;Already covered&quot; change has not yet been re-tested with the same people, so the 32% rejection rate is not yet shown to fall.</li>
+<li>Calls were 6–14 minutes, shorter than the 30 minutes planned, so depth is limited.</li>
+<li>The participant table had a 7th person with no notes on any other sheet. Excluded.</li>
+</ul>
+
+<footer>Student project for a product management course; not affiliated with Urban Company. Respondents appear only as P1–P6. Last built 2026-12-12.</footer>
+</main>
+</body>
+</html>
